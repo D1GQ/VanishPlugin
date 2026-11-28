@@ -4,7 +4,7 @@ using Mirror;
 using PlayerRoles;
 using Vanish.Utilities;
 
-namespace Vanish.Patches.Server;
+namespace Vanish.Patches.Server.Roles;
 
 [HarmonyPatch]
 internal class SyncRolePatch

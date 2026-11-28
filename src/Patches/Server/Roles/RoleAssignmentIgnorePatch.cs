@@ -3,7 +3,7 @@ using LabApi.Features.Wrappers;
 using PlayerRoles.RoleAssign;
 using Vanish.Utilities;
 
-namespace Vanish.Patches.Server;
+namespace Vanish.Patches.Server.Roles;
 
 [HarmonyPatch]
 internal static class RoleAssignerPatch
