@@ -70,6 +70,7 @@ internal static class VanishManager
                     }
 
                     player.SendHint("You are in Super Vanish", float.MaxValue);
+                    player.SendHitMarker(0);
                 }
                 break;
             case VanishMode.Vanish:
@@ -80,6 +81,7 @@ internal static class VanishManager
                     }
 
                     player.SendHint("You are in Vanish", float.MaxValue);
+                    player.SendHitMarker(0);
                 }
                 break;
             case VanishMode.None:

@@ -47,12 +47,18 @@ internal static class MirrorUtils
         if (!NetworkServer.active)
             return;
 
+        if (networkBehaviour.netId == 0)
+        {
+            NetworkServer.Spawn(networkBehaviour.netIdentity.gameObject, networkBehaviour.netIdentity.connectionToServer);
+            return;
+        }
+
         foreach (var conn in networkBehaviour.netIdentity.observers.Values)
         {
             if (ignore.Contains(conn))
                 continue;
 
-            networkBehaviour.ShowTo(conn);
+            NetworkServer.SendSpawnMessage(networkBehaviour.netIdentity, conn);
         }
     }
 }
