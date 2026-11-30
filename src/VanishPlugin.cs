@@ -3,6 +3,7 @@ using LabApi.Events.CustomHandlers;
 using LabApi.Features;
 using LabApi.Loader.Features.Plugins;
 using Vanish.Data;
+using Vanish.Managers;
 using Vanish.Modules;
 using static Vanish.VanishPlugin;
 
@@ -30,6 +31,7 @@ internal partial class VanishPlugin : Plugin<VanishConfig>
         DataManager.Initialize();
         Harmony = new(PluginInfo.PluginGuid);
         Harmony.PatchAll();
+        CommandManager.Initialize();
         CustomHandlersManager.RegisterEventsHandler(EventsHandler);
     }
 
@@ -40,6 +42,7 @@ internal partial class VanishPlugin : Plugin<VanishConfig>
             Harmony.UnpatchAll();
             Harmony = null!;
         }
+        CommandManager.Uninitialize();
         CustomHandlersManager.UnregisterEventsHandler(EventsHandler);
 
         Instance = null!;

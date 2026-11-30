@@ -11,12 +11,13 @@ namespace Vanish.Commands;
 /// <summary>
 /// Client command that toggles vanish for the issuing player, making them invisible.
 /// </summary>
-[CommandHandler(typeof(ClientCommandHandler))]
 internal sealed class VanishCommand : ICommand
 {
-    public string Command => "vanish";
+    public string Command => VanishPlugin.Instance.Config.VanishCommandAliases.Length > 0 ?
+        VanishPlugin.Instance.Config.VanishCommandAliases[0] : "vanish";
 
-    public string[] Aliases => ["v"];
+    public string[] Aliases => VanishPlugin.Instance.Config.VanishCommandAliases.Length > 1 ?
+        [.. VanishPlugin.Instance.Config.VanishCommandAliases.Skip(1)] : [];
 
     public string Description => "Toggles vanish, making you invisible to other players.";
 

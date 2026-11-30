@@ -12,12 +12,13 @@ namespace Vanish.Commands;
 /// Client command that toggles super vanish for the issuing player, making them invisible
 /// and hiding them from the online player list.
 /// </summary>
-[CommandHandler(typeof(ClientCommandHandler))]
 internal sealed class SuperVanishCommand : ICommand
 {
-    public string Command => "supervanish";
+    public string Command => VanishPlugin.Instance.Config.SuperVanishCommandAliases.Length > 0 ?
+        VanishPlugin.Instance.Config.SuperVanishCommandAliases[0] : "supervanish";
 
-    public string[] Aliases => ["sv"];
+    public string[] Aliases => VanishPlugin.Instance.Config.SuperVanishCommandAliases.Length > 1 ?
+        [.. VanishPlugin.Instance.Config.SuperVanishCommandAliases.Skip(1)] : [];
 
     public string Description => "Toggles super vanish, making you invisible and hiding you from the online player list.";
 

@@ -6,5 +6,7 @@ internal partial class VanishPlugin
     {
         public string VanishPermissionIdentifier { get; set; } = "d1gq.vanishplugin.vanish";
         public string SuperVanishPermissionIdentifier { get; set; } = "d1gq.vanishplugin.supervanish";
+        public string[] VanishCommandAliases { get; set; } = ["vanish", "v"];
+        public string[] SuperVanishCommandAliases { get; set; } = ["supervanish", "sv"];
     }
 }
