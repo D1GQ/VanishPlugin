@@ -8,8 +8,8 @@ internal partial class VanishPlugin
     internal static class PluginInfo
     {
         /// <summary>
-        /// The display name of the plugin
-        /// .</summary>
+        /// The display name of the plugin.
+        /// </summary>
         internal const string PluginName = "Vanish";
 
         /// <summary>
