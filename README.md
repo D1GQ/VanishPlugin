@@ -8,7 +8,10 @@ Running the same command again turns it off.
 Vanish takes effect immediately, there is no need to reconnect.
 Your vanish state is saved, so it stays on across reconnects and server restarts until you turn it off.
 
-> Harmony is bundled into the plugin, you do **not** need to install `0Harmony.dll` separately.
+## Harmony
+This plugin uses 0Harmony 2.2.2 to patch the game.
+
+> Harmony is bundled into the plugin dll, you do **not** need to install `0Harmony.dll` separately!
 
 ## Vanish modes
 
