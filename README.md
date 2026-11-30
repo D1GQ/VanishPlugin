@@ -8,8 +8,23 @@ Running the same command again turns it off.
 Vanish takes effect immediately, there is no need to reconnect.
 Your vanish state is saved, so it stays on across reconnects and server restarts until you turn it off.
 
+## Installation
+
+This plugin requires [LabAPI](https://github.com/northwood-studios/LabAPI) (`Northwood.LabAPI` 1.1.7). LabAPI is included with the SCP: Secret Laboratory dedicated server, so you only need to install the plugin itself.
+
+1. Download `VanishPlugin.dll` from the [releases page](https://github.com/D1GQ/VanishPlugin/releases).
+2. Place it in your LabAPI `plugins` folder:
+   - Linux: `/home/NAME/.config/SCP Secret Laboratory/LabAPI/plugins/`
+   - Windows: `AppData\Roaming\SCP Secret Laboratory\LabAPI\plugins\`
+
+   Inside `plugins`, use the `global` folder to load it on every server, or the folder named after your server port (for example `7777`) to load it on that server only.
+3. Restart your server.
+4. [Give your staff groups permission](#allow-a-group-to-use-the-commands) to use the commands.
+
+A config file and `VanishData.json` are created automatically the first time the plugin loads.
+
 ## Harmony
-This plugin uses 0Harmony v2.2.2 to patch the game.
+This plugin uses 0Harmony v2.4.2 to patch the game.
 
 > Harmony is bundled into the plugin dll, you do **not** need to install `0Harmony.dll` separately!
 
@@ -29,7 +44,7 @@ Northwood staff and players with global Remote Admin access can always see every
 - You cannot take damage or die.
 - Noclip is always allowed for you.
 - You are ignored by round role assignment, so you will not take a spot from a regular player.
-- SCP-096 and SCP-173 will be affected by you.
+- SCP-096 and SCP-173 will not be affected by you.
 - Your voice is muted for players who cannot see you (players in the same or a higher vanish mode can still hear you, and the voice is proximity based).
 - You show up in the Remote Admin player list with a `[Vanish]` or `[SuperVanish]` tag so other staff can tell you apart.
 - SCPs cannot use either command.
