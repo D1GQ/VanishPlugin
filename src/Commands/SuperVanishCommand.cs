@@ -51,6 +51,7 @@ internal sealed class SuperVanishCommand : ICommand
             else
             {
                 DataManager.VanishData.SetUserVanishMode(player.UserId, VanishMode.None);
+                VanishManager.SetVanishReveal(player.UserId, false);
                 response = "You are now visible!";
             }
 

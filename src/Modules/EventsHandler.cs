@@ -27,8 +27,16 @@ internal sealed class EventsHandler : CustomEventsHandler
         VanishManager.UpdateAllVanished();
     }
 
+    public override void OnPlayerLeft(PlayerLeftEventArgs ev)
+    {
+        VanishManager.SetVanishReveal(ev.Player.UserId, false);
+    }
+
     public override void OnPlayerRaPlayerListAddingPlayer(PlayerRaPlayerListAddingPlayerEventArgs ev)
     {
+        if (VanishManager.IsInVanishReveal(ev.Target.UserId))
+            return;
+
         switch (ev.Target.UserId.GetUserVanishMode())
         {
             case VanishMode.SuperVanish:
@@ -50,6 +58,9 @@ internal sealed class EventsHandler : CustomEventsHandler
 
     public override void OnPlayerValidatedVisibility(PlayerValidatedVisibilityEventArgs ev)
     {
+        if (VanishManager.IsInVanishReveal(ev.Target.UserId))
+            return;
+
         if (ev.Player.ReferenceHub.IsNorthwoodStaffOrGlobalRA())
             return;
 
@@ -61,6 +72,9 @@ internal sealed class EventsHandler : CustomEventsHandler
 
     public override void OnPlayerReceivingVoiceMessage(PlayerReceivingVoiceMessageEventArgs ev)
     {
+        if (VanishManager.IsInVanishReveal(ev.Sender.UserId))
+            return;
+
         // Check the speaker's vanish mode; only relevant if they're actually vanished.
         var speakerMode = ev.Sender.UserId.GetUserVanishMode();
         if (speakerMode != VanishMode.None)

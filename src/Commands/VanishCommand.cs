@@ -50,6 +50,7 @@ internal sealed class VanishCommand : ICommand
             else
             {
                 DataManager.VanishData.SetUserVanishMode(player.UserId, VanishMode.None);
+                VanishManager.SetVanishReveal(player.UserId, false);
                 response = "You are now visible!";
             }
 

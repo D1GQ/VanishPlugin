@@ -2,6 +2,7 @@
 using LabApi.Features.Wrappers;
 using Mirror;
 using PlayerRoles;
+using Vanish.Managers;
 using Vanish.Utilities;
 
 namespace Vanish.Patches.Server.RoleSystem;
@@ -23,6 +24,9 @@ internal class SyncRolePatch
             var targetPlayer = Player.Get(target);
             if (receiverPlayer != null && targetPlayer != null)
             {
+                if (VanishManager.IsInVanishReveal(targetPlayer.UserId))
+                    return;
+
                 // Staff with global RA always see the real role.
                 if (receiverPlayer.ReferenceHub.IsNorthwoodStaffOrGlobalRA())
                     return;

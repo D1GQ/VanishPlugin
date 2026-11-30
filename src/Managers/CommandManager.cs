@@ -19,6 +19,11 @@ internal static class CommandManager
     private static readonly SuperVanishCommand SuperVanishCommand = new();
 
     /// <summary>
+    /// The command that toggles vanish state temporarily for the issuing player.
+    /// </summary>
+    private static readonly VanishRevealCommand VanishRevealCommand = new();
+
+    /// <summary>
     /// Registers the vanish commands with the game's client console command handler.
     /// Must run after <see cref="VanishPlugin.Instance"/> and the config are available,
     /// since the commands read their names and aliases from the config.
@@ -27,6 +32,7 @@ internal static class CommandManager
     {
         QueryProcessor.DotCommandHandler.RegisterCommand(VanishCommand);
         QueryProcessor.DotCommandHandler.RegisterCommand(SuperVanishCommand);
+        QueryProcessor.DotCommandHandler.RegisterCommand(VanishRevealCommand);
     }
 
     /// <summary>
@@ -36,5 +42,6 @@ internal static class CommandManager
     {
         QueryProcessor.DotCommandHandler.UnregisterCommand(VanishCommand);
         QueryProcessor.DotCommandHandler.UnregisterCommand(SuperVanishCommand);
+        QueryProcessor.DotCommandHandler.UnregisterCommand(VanishRevealCommand);
     }
 }

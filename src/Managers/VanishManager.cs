@@ -14,6 +14,38 @@ namespace Vanish.Managers;
 internal static class VanishManager
 {
     /// <summary>
+    /// Stores the user IDs of players who are permitted to see vanished players.
+    /// </summary>
+    private static readonly HashSet<string> VanishReveal = [];
+
+    /// <summary>
+    /// Enables or disables the vanish reveal permission for the specified user.
+    /// </summary>
+    /// <param name="userId">The user ID of the player to update.</param>
+    /// <param name="enabled">Whether the user should be able to reveal vanished players.</param>
+    internal static void SetVanishReveal(string userId, bool enabled)
+    {
+        if (enabled)
+        {
+            VanishReveal.Add(userId);
+        }
+        else
+        {
+            VanishReveal.Remove(userId);
+        }
+    }
+
+    /// <summary>
+    /// Determines whether the specified user has permission to see vanished players.
+    /// </summary>
+    /// <param name="userId">The user ID of the player to check.</param>
+    /// <returns><c>true</c> if the user is in the vanish reveal list; otherwise, <c>false</c>.</returns>
+    internal static bool IsInVanishReveal(string userId)
+    {
+        return VanishReveal.Contains(userId);
+    }
+
+    /// <summary>
     /// Reapplies vanish behavior to every player and resyncs role info between all players
     /// so visibility reflects the current vanish modes.
     /// </summary>
@@ -56,6 +88,7 @@ internal static class VanishManager
     /// <param name="vanishMode">The vanish mode to apply.</param>
     private static void UpdateVanished(Player player, VanishMode vanishMode)
     {
+        string postfix = string.Empty;
         switch (vanishMode)
         {
             case VanishMode.SuperVanish:
@@ -69,8 +102,12 @@ internal static class VanishManager
                         player.SetRole(RoleTypeId.Tutorial);
                     }
 
-                    player.SendHint("You are in Super Vanish", float.MaxValue);
-                    player.SendHitMarker(0);
+                    if (IsInVanishReveal(player.UserId))
+                    {
+                        postfix = "\n[Revealed]";
+                    }
+
+                    player.SendHint("You are in Super Vanish" + postfix, float.MaxValue);
                 }
                 break;
             case VanishMode.Vanish:
@@ -80,8 +117,12 @@ internal static class VanishManager
                         player.SetRole(RoleTypeId.Tutorial);
                     }
 
-                    player.SendHint("You are in Vanish", float.MaxValue);
-                    player.SendHitMarker(0);
+                    if (IsInVanishReveal(player.UserId))
+                    {
+                        postfix = "\n[Revealed]";
+                    }
+
+                    player.SendHint("You are in Vanish" + postfix, float.MaxValue);
                 }
                 break;
             case VanishMode.None:
