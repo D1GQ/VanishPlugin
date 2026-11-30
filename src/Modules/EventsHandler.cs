@@ -12,11 +12,6 @@ namespace Vanish.Modules;
 
 internal sealed class EventsHandler : CustomEventsHandler
 {
-    public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
-    {
-        VanishManager.UpdateAllVanished();
-    }
-
     public override void OnServerRoundStarted()
     {
         VanishManager.UpdateAllVanished();
@@ -25,6 +20,32 @@ internal sealed class EventsHandler : CustomEventsHandler
     public override void OnServerRoundEnded(RoundEndedEventArgs ev)
     {
         VanishManager.UpdateAllVanished();
+    }
+
+    public override void OnPlayerJoined(PlayerJoinedEventArgs ev)
+    {
+        VanishManager.UpdateAllVanished();
+    }
+
+    public override void OnPlayerRaPlayerListAddingPlayer(PlayerRaPlayerListAddingPlayerEventArgs ev)
+    {
+        switch (ev.Target.UserId.GetUserVanishMode())
+        {
+            case VanishMode.SuperVanish:
+                {
+                    if (ev.Player.Nickname.Length < 7)
+                        ev.Body += " [SuperVanish]";
+                    else
+                        ev.Body += " [SV]";
+                }
+                break;
+            case VanishMode.Vanish:
+                if (ev.Player.Nickname.Length < 12)
+                    ev.Body += " [Vanish]";
+                else
+                    ev.Body += " [V]";
+                break;
+        }
     }
 
     public override void OnPlayerValidatedVisibility(PlayerValidatedVisibilityEventArgs ev)
