@@ -6,6 +6,7 @@ using LabApi.Events.CustomHandlers;
 using Vanish.Enums;
 using Vanish.Managers;
 using Vanish.Utilities;
+using VoiceChat;
 
 namespace Vanish.Modules;
 
@@ -34,6 +35,25 @@ internal sealed class EventsHandler : CustomEventsHandler
         if (ev.Player.UserId.GetUserVanishMode() < ev.Target.UserId.GetUserVanishMode())
         {
             ev.IsVisible = false;
+        }
+    }
+
+    public override void OnPlayerReceivingVoiceMessage(PlayerReceivingVoiceMessageEventArgs ev)
+    {
+        // Check the speaker's vanish mode; only relevant if they're actually vanished.
+        var speakerMode = ev.Sender.UserId.GetUserVanishMode();
+        if (speakerMode != VanishMode.None)
+        {
+            // Allowed if the receiver is vanished at an equal/higher mode, or is staff with global RA.
+            if (ev.Player.UserId.GetUserVanishMode() >= speakerMode || ev.Player.ReferenceHub.IsNorthwoodStaffOrGlobalRA())
+            {
+                ev.Message.Channel = VoiceChatChannel.Proximity;
+            }
+            else
+            {
+                // Otherwise the vanished speaker is not heard.
+                ev.Message.Channel = VoiceChatChannel.None;
+            }
         }
     }
 
